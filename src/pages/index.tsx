@@ -503,19 +503,6 @@ export default function Portfolio({
                     </div>
                   </Reveal>
                 </div>
-
-                <div className="flex md:flex-row lg:flex-col gap-8 md:gap-12 lg:gap-8 text-center lg:text-right justify-center lg:justify-end lg:self-end">
-                  <Reveal delay={300}>
-                    <div>
-                      <h5 className="font-mono text-4xl sm:text-5xl md:text-[4.875rem] lg:text-[3.9rem] tabular-nums text-primary mb-1">
-                        {c.overLabel} {profile?.yearsExp ?? 3}+
-                      </h5>
-                      <p className="t-label text-muted-foreground">
-                        {c.yearsEngineering}
-                      </p>
-                    </div>
-                  </Reveal>
-                </div>
               </div>
             </Liquid>
           </GlyphRain>
@@ -537,9 +524,6 @@ export default function Portfolio({
               <p className="t-label text-muted-foreground">
                 {c.aboutLabel}
               </p>
-              <span className="font-mono text-xs tabular-nums text-muted-foreground/70">
-                {profile?.yearsExp ?? 3}+ {c.years}
-              </span>
             </div>
 
             <Reveal>

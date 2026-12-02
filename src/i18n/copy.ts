@@ -20,9 +20,6 @@ export type Copy = {
   heroHi: string;
   heroFallback: string;
   heroRoles: string[];
-  overLabel: string;
-  yearsEngineering: string;
-  years: string;
 
   aboutLabel: string;
   aboutHead1: string;
@@ -109,9 +106,6 @@ export const COPY: Record<"en" | "es", Copy> = {
       "AI & ML Engineer",
       "Automation Engineer",
     ],
-    overLabel: "OVER",
-    yearsEngineering: "Years Engineering",
-    years: "years",
 
     aboutLabel: "[ ABOUT ]",
     aboutHead1: "I engineer software,",
@@ -203,9 +197,6 @@ export const COPY: Record<"en" | "es", Copy> = {
       "AI & ML Engineer",
       "Automation Engineer",
     ],
-    overLabel: "MÁS DE",
-    yearsEngineering: "Años de ingeniería",
-    years: "años",
 
     aboutLabel: "[ SOBRE MÍ ]",
     aboutHead1: "Ingeniería de software,",
