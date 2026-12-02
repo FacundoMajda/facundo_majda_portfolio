@@ -76,12 +76,6 @@ export const EXPERIENCE: ExperienceItem[] = [
     desc: "Designed and delivered AI systems for client workflows, including RAG pipelines, document intelligence, agentic workflows, real-time conversational systems, and backend services integrating LLMs with operational data.",
   },
   {
-    company: "MF Legal & Consulting",
-    role: "Solutions Architect",
-    date: "Mar 2026 — Jul 2026",
-    desc: "Designed and delivered a custom CRM/ERP platform with dynamic data modeling across three offices, architected end-to-end sales and prospecting workflows for insurance and legal clients, and orchestrated integrations with external systems and law firm databases for seamless case and client management.",
-  },
-  {
     company: "Lumenlab",
     link: "https://www.lumenlab.ai/",
     role: "Automation Specialist",

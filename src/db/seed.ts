@@ -157,17 +157,6 @@ const EXPERIENCE = [
     order: 3,
   },
   {
-    company: "MF Legal & Consulting",
-    link: null,
-    role: "Solutions Architect",
-    startDate: isoDate("2026-03-01"),
-    endDate: isoDate("2026-07-01"),
-    description:
-      "Designed and delivered a custom CRM/ERP platform with dynamic data modeling across three offices, architected end-to-end sales and prospecting workflows for insurance and legal clients, and orchestrated integrations with external systems and law firm databases for seamless case and client management.",
-    isCurrent: false,
-    order: 2,
-  },
-  {
     company: "Lumenlab",
     link: "https://www.lumenlab.ai/",
     role: "Automation Specialist",
