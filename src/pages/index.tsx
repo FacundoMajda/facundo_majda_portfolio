@@ -3,6 +3,7 @@ import Head from "next/head";
 import type { GetServerSidePropsContext } from "next";
 import { useState } from "react";
 import ContactForm from "@/components/blocx/ContactForm";
+import { RotatingText } from "@/components/rotating-text";
 import { Glitch } from "@/components/canvasui/Glitch";
 import { Grid } from "@/components/canvasui/Grid";
 import { GlyphRain } from "@/components/canvasui/GlyphRain";
@@ -485,8 +486,10 @@ export default function Portfolio({
                         {c.heroHi}{" "}
                         <span className="text-foreground">Facundo Majda</span>
                       </span>
+                      <span className="t-title block mt-1 text-xl text-foreground md:text-[1.6rem]">
+                        <RotatingText roles={c.heroRoles} />
+                      </span>
                       <span className="t-body mt-2 block max-w-[58ch] text-muted-foreground md:text-[1.3rem]">
-                        {profile?.heroTitle ?? c.heroFallback} —{" "}
                         <span className="text-primary">
                           {c.heroSub}
                         </span>
@@ -554,13 +557,8 @@ export default function Portfolio({
               <h2 className="t-display mb-16 max-w-[26ch] text-balance text-[clamp(1.75rem,4vw,3.5rem)] text-foreground">
                 {c.aboutHead1}{" "}
                 <span className="text-primary">
-                  AI/ML &amp; Automation Engineer
-                </span>{" "}
-                {c.aboutHead3}{" "}
-                <span className="text-primary">
-                  {c.aboutHead4}
+                  {c.aboutHead2}
                 </span>
-                .
               </h2>
             </Reveal>
 

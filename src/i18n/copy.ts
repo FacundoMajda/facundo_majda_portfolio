@@ -20,6 +20,7 @@ export type Copy = {
   heroLabel: string;
   heroHi: string;
   heroFallback: string;
+  heroRoles: string[];
   heroSub: string;
   overLabel: string;
   yearsEngineering: string;
@@ -27,8 +28,7 @@ export type Copy = {
 
   aboutLabel: string;
   aboutHead1: string;
-  aboutHead3: string;
-  aboutHead4: string;
+  aboutHead2: string;
   profileLabel: string;
   aboutP1: string;
   aboutP2: string;
@@ -107,15 +107,19 @@ export const COPY: Record<"en" | "es", Copy> = {
     heroLabel: "[ AI/ML & AUTOMATION ENGINEER ]",
     heroHi: "Hi, I'm",
     heroFallback: "I design and ship production AI systems",
+    heroRoles: [
+      "Full-Stack Engineer",
+      "AI & ML Engineer",
+      "Automation Engineer",
+    ],
     heroSub: "RAG pipelines, LLM agents, and the backend that holds them up",
     overLabel: "OVER",
     yearsEngineering: "Years Engineering",
     years: "years",
 
     aboutLabel: "[ ABOUT ]",
-    aboutHead1: "An",
-    aboutHead3: "shipping production systems across the",
-    aboutHead4: "full software lifecycle",
+    aboutHead1: "I engineer software,",
+    aboutHead2: "from interfaces to intelligent systems.",
     profileLabel: "[ PROFILE ]",
     aboutP1:
       "I build software, work with data, and explore what AI can make possible. From full-stack applications and backend systems to machine learning, computer vision, and automation, I enjoy working across different areas of technology and figuring out how to make things work together.",
@@ -199,15 +203,19 @@ export const COPY: Record<"en" | "es", Copy> = {
     heroLabel: "[ INGENIERO EN AI/ML Y AUTOMATIZACIÓN ]",
     heroHi: "Hola, soy",
     heroFallback: "Diseño y llevo a producción sistemas de IA",
+    heroRoles: [
+      "Full-Stack Engineer",
+      "AI & ML Engineer",
+      "Automation Engineer",
+    ],
     heroSub: "pipelines RAG, agentes con LLM y el backend que los sostiene",
     overLabel: "MÁS DE",
     yearsEngineering: "Años de ingeniería",
     years: "años",
 
     aboutLabel: "[ SOBRE MÍ ]",
-    aboutHead1: "Un",
-    aboutHead3: "que entrega sistemas en producción durante",
-    aboutHead4: "todo el ciclo de vida del software",
+    aboutHead1: "Ingeniería de software,",
+    aboutHead2: "desde interfaces hasta sistemas inteligentes.",
     profileLabel: "[ PERFIL ]",
     aboutP1:
       "Construyo software, trabajo con datos y exploro lo que la IA puede hacer posible. Desde aplicaciones full-stack y sistemas backend hasta machine learning, visión por computadora y automatización: me gusta moverme entre distintas áreas de la tecnología y hacer que las piezas funcionen juntas.",

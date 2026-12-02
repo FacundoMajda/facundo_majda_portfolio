@@ -31,13 +31,11 @@ export async function renderHomeMirror(
   blocks.push("# AI/ML & Automation");
   blocks.push(c.heroLabel);
   blocks.push(`## ${c.heroHi} Facundo Majda`);
-  blocks.push(`${p?.heroTitle ?? c.heroFallback} — ${c.heroSub}.`);
+  blocks.push(`${c.heroRoles.join(" / ")} — ${c.heroSub}.`);
   blocks.push(p?.heroTagline ?? FALLBACK_HERO_TAGLINE);
   blocks.push(p?.statusLine ?? FALLBACK_STATUS_LINE);
 
-  blocks.push(
-    `## ${c.aboutHead1} AI/ML & Automation Engineer ${c.aboutHead3} ${c.aboutHead4}.`,
-  );
+  blocks.push(`## ${c.aboutHead1} ${c.aboutHead2}`);
   blocks.push(`AI/ML · LLMs · ${c.sys2Title} · Backend · Automation`);
   blocks.push(c.aboutP1);
   blocks.push(c.aboutP2);
