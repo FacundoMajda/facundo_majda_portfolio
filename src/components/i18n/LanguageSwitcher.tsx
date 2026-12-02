@@ -5,12 +5,14 @@ const LOCALE_COOKIE = "NEXT_LOCALE";
 
 // Pages that exist in both languages, so the switcher translates in place.
 // Anything else falls back to the section hub of the target language.
+// The English home lives at /en: the root redirects to the Spanish home.
 const ENGLISH_TO_SPANISH: Record<string, string> = {
   "/": "/es",
+  "/en": "/es",
   "/services": "/es/servicios",
 };
 const SPANISH_TO_ENGLISH: Record<string, string> = {
-  "/es": "/",
+  "/es": "/en",
   "/es/servicios": "/services",
 };
 

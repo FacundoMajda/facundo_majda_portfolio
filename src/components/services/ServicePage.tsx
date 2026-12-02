@@ -201,7 +201,7 @@ export function ServicePage({ path }: { path: ServicePagePath }) {
               <div className="relative z-30 h-full px-6 md:px-[6vw] pt-28 pb-16 md:pt-32 md:pb-20 flex flex-col justify-center">
                 <div className="flex flex-col gap-2 border-b border-dashed border-border pb-4 md:flex-row md:items-baseline md:justify-between">
                   <Link
-                    href="/"
+                    href={path.startsWith("/es") ? "/es" : "/en"}
                     className="t-label text-muted-foreground transition-colors hover:text-primary"
                   >
                     Facundo Majda

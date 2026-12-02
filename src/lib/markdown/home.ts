@@ -106,7 +106,7 @@ export async function renderHomeMirror(
   return {
     title: seo.title,
     description: seo.description,
-    source: locale === "es" ? `${SITE_URL}/es` : `${SITE_URL}/`,
+    source: locale === "es" ? `${SITE_URL}/es` : `${SITE_URL}/en`,
     body: blocks.join("\n\n"),
   };
 }

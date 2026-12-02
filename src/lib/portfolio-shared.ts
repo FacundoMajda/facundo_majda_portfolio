@@ -76,7 +76,8 @@ export const FALLBACK_STATUS_LINE =
 
 // `origin` is the site root (profile.seoUrl, seeded to SITE_URL); `canonical`
 // is the page itself. /es is its own canonical but shares the site origin in
-// the hreflang links and the JSON-LD person/website ids.
+// the hreflang links and the JSON-LD person/website ids. The English home
+// lives at /en because the root redirects to the Spanish home.
 export function resolveSeo(row: ProfileRow | null, locale: Locale = "en") {
   const origin = row?.seoUrl ?? SITE_URL;
   if (locale === "es") {
@@ -90,7 +91,7 @@ export function resolveSeo(row: ProfileRow | null, locale: Locale = "en") {
   return {
     title: row?.seoTitle ?? DEFAULT_SEO_TITLE,
     description: row?.seoDescription ?? DEFAULT_SEO_DESCRIPTION,
-    canonical: origin,
+    canonical: `${SITE_URL}/en`,
     origin,
   };
 }

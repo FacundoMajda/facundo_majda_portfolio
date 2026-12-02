@@ -105,7 +105,7 @@ export default function Portfolio({
   const SOCIAL = Object.fromEntries(socials.map((s) => [s.platform, s.url]));
   const c = useCopy();
   const isEs = useIsSpanish();
-  const mdPath = isEs ? "/es" : "/index";
+  const mdPath = isEs ? "/es" : "/en";
 
   const STACK_CATEGORIES = techs.reduce<{ name: string; items: { name: string; icon: string }[] }[]>(
     (acc, t) => {
@@ -225,9 +225,9 @@ export default function Portfolio({
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="googlebot" content="index, follow" />
         <link rel="canonical" href={canonical} />
-        <link rel="alternate" hrefLang="en" href={origin} />
+        <link rel="alternate" hrefLang="en" href={`${SITE_URL}/en`} />
         <link rel="alternate" hrefLang="es-AR" href={`${SITE_URL}/es`} />
-        <link rel="alternate" hrefLang="x-default" href={origin} />
+        <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/es`} />
         <link rel="describedby" href={`${SITE_URL}/llms.txt`} />
         <link rel="describedby" href={`${SITE_URL}/llms-full.txt`} />
         <link
@@ -383,35 +383,15 @@ export default function Portfolio({
               <p className="t-label text-muted-foreground">{c.servicesLabel}</p>
             </div>
 
-            {isEs ? (
-              <>
-                <a
-                  href="/es/servicios"
-                  className="t-label block text-muted-foreground transition-colors hover:text-primary"
-                >
-                  Todos los servicios (español)
-                </a>
-                <a
-                  href="/es/desarrollador-software-formosa"
-                  className="t-label mt-2 block text-muted-foreground transition-colors hover:text-primary"
-                >
-                  Desarrollador de software en Formosa
-                </a>
-                <a
-                  href="/es/inteligencia-artificial-formosa"
-                  className="t-label mt-2 block text-muted-foreground transition-colors hover:text-primary"
-                >
-                  Inteligencia artificial en Formosa
-                </a>
-              </>
-            ) : (
-              <a
-                href="/services"
-                className="t-label block text-muted-foreground transition-colors hover:text-primary"
-              >
-                All services
-              </a>
-            )}
+            {/* One entry only: the services hub. The individual service pages
+                stay published (they carry the geo and keyword rankings), but
+                the portfolio itself exposes just the hub. */}
+            <a
+              href={isEs ? "/es/servicios" : "/services"}
+              className="t-label block text-muted-foreground transition-colors hover:text-primary"
+            >
+              {c.servicesAll}
+            </a>
           </div>
 
           <div>
@@ -441,6 +421,7 @@ export default function Portfolio({
             density={0.15}
             speed={0.25}
             cell={16}
+            stir={0}
           >
             <Liquid
               className="!absolute inset-0 z-20"
@@ -450,6 +431,7 @@ export default function Portfolio({
               velocityDissipation={0.9}
               curl={0.4}
               radius={0.15}
+              force={0}
             >
               <div className="relative z-30 w-full h-full flex flex-col lg:flex-row justify-start lg:justify-between items-center lg:items-end gap-12 lg:gap-16 px-6 md:px-[6vw] pt-20 md:pt-24 pb-12 lg:pb-[15vh]">
                 <div className="w-full lg:max-w-[55%] space-y-1">
@@ -459,24 +441,25 @@ export default function Portfolio({
                         <a
                           href={SOCIAL.github}
                           target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border text-foreground text-sm font-medium hover:bg-secondary hover:border-foreground/30 transition-colors"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-border text-foreground text-[0.95rem] font-medium hover:bg-secondary hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors"
                         >
                           <Github className="w-4 h-4" />
                           GitHub
-                          <ArrowUpRight className="w-3 h-3 text-muted-foreground" />
+                          <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" />
                         </a>
                       )}
                       {SOCIAL.linkedin && (
                         <a
                           href={SOCIAL.linkedin}
                           target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border text-foreground text-sm font-medium hover:bg-secondary hover:border-foreground/30 transition-colors"
+                          rel="noopener noreferrer"
+                          aria-label="LinkedIn (opens in a new tab)"
+                          className="inline-flex items-center gap-2 h-12 px-5 rounded-xl border border-foreground/25 bg-foreground/5 text-foreground text-base font-medium hover:bg-foreground/10 hover:border-foreground/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors"
                         >
-                          <Linkedin className="w-4 h-4" />
+                          <Linkedin className="w-5 h-5" />
                           LinkedIn
-                          <ArrowUpRight className="w-3 h-3 text-muted-foreground" />
+                          <ArrowUpRight className="w-4 h-4 text-muted-foreground" />
                         </a>
                       )}
                     </div>
@@ -660,15 +643,18 @@ export default function Portfolio({
         <section id="stack" className="py-32 px-6 md:px-[6vw] bg-background">
           <div className="w-full">
             <Reveal>
-              <LazyEffect as={GlyphRain} density={0.2} speed={0.3} cell={14}>
+              <LazyEffect as={GlyphRain} density={0.2} speed={0.3} cell={14} stir={0}>
                 <div className="mb-20 flex items-end justify-between gap-6 border-b border-dashed border-border pb-4">
                   <div className="flex items-center gap-4">
-                    <SpinningBrain />
-                    <h2 className="t-title text-2xl md:text-3xl text-foreground">
-                      {c.expertiseLabel}
+                    <span className="hidden sm:block">
+                      <SpinningBrain />
+                    </span>
+                    <h2 className="t-title whitespace-nowrap text-2xl md:text-3xl text-foreground">
+                      <span className="sm:hidden">{c.expertiseLabelShort}</span>
+                      <span className="hidden sm:inline">{c.expertiseLabel}</span>
                     </h2>
                   </div>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground/70">
+                  <span className="hidden shrink-0 font-mono text-xs tabular-nums text-muted-foreground/70 sm:inline">
                     {String(techs.length).padStart(2, "0")} {c.tools}
                   </span>
                 </div>
@@ -722,11 +708,12 @@ export default function Portfolio({
                 <div className="mb-16 flex items-end justify-between gap-6 border-b border-dashed border-border pb-4">
                   <div className="flex items-center gap-4">
                     <div className="w-2 h-2 bg-green-500 animate-pulse"></div>
-                    <h2 className="t-title text-2xl md:text-3xl text-foreground">
-                      {c.educationLabel}
+                    <h2 className="t-title whitespace-nowrap text-2xl md:text-3xl text-foreground">
+                      <span className="sm:hidden">{c.educationLabelShort}</span>
+                      <span className="hidden sm:inline">{c.educationLabel}</span>
                     </h2>
                   </div>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground/70">
+                  <span className="hidden shrink-0 font-mono text-xs tabular-nums text-muted-foreground/70 sm:inline">
                     {String(EDUCATION.length).padStart(2, "0")} {c.records}
                   </span>
                 </div>
@@ -762,7 +749,7 @@ export default function Portfolio({
                         edu.institution
                       )}
                     </p>
-                    <p className="text-muted-foreground font-manrope max-w-2xl leading-relaxed">
+                    <p className="text-muted-foreground font-manrope max-w-2xl text-[1.0625rem] leading-relaxed">
                       {(isEs ? edu.descEs : null) ?? edu.desc}
                     </p>
                   </div>
@@ -779,11 +766,12 @@ export default function Portfolio({
                 <div className="mb-16 flex items-end justify-between gap-6 border-b border-dashed border-border pb-4">
                   <div className="flex items-center gap-4">
                     <div className="w-2 h-2 bg-primary animate-pulse"></div>
-                    <h2 className="t-title text-2xl md:text-3xl text-foreground">
-                      {c.experienceLabel}
+                    <h2 className="t-title whitespace-nowrap text-2xl md:text-3xl text-foreground">
+                      <span className="sm:hidden">{c.experienceLabelShort}</span>
+                      <span className="hidden sm:inline">{c.experienceLabel}</span>
                     </h2>
                   </div>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground/70">
+                  <span className="hidden shrink-0 font-mono text-xs tabular-nums text-muted-foreground/70 sm:inline">
                     {String(EXPERIENCE.length).padStart(2, "0")} {c.roles}
                   </span>
                 </div>
@@ -819,7 +807,7 @@ export default function Portfolio({
                         job.company
                       )}
                     </p>
-                    <p className="text-muted-foreground font-manrope max-w-2xl leading-relaxed">
+                    <p className="text-muted-foreground font-manrope max-w-2xl text-[1.0625rem] leading-relaxed">
                       {(isEs ? job.descEs : null) ?? job.desc}
                     </p>
                   </div>

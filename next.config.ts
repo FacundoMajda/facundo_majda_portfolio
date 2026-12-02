@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
       { source: "/sitemap.xml", destination: "/api/sitemap" },
       // Markdown mirrors: /<path>.md serves the page's markdown version.
       { source: "/:path*.md", destination: "/api/md/:path*" },
+      // The llms files are generated from the database, so they cannot drift
+      // from the pages they describe.
+      { source: "/llms.txt", destination: "/api/llms" },
+      { source: "/llms-full.txt", destination: "/api/llms-full" },
     ];
   },
   async redirects() {
@@ -26,6 +30,13 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         has: [{ type: "host", value: "www.faqmajda.xyz" }],
         destination: "https://faqmajda.xyz/:path*",
+        permanent: true,
+      },
+      {
+        // The site is Spanish first: the root lands on the Spanish home.
+        // The English home lives at /en, so both keep a canonical URL.
+        source: "/",
+        destination: "/es",
         permanent: true,
       },
     ];

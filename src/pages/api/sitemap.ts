@@ -9,7 +9,7 @@ type SitemapEntry = { loc: string; alternates: SitemapAlternate[] };
 
 export default function handler(_req: NextApiRequest, res: NextApiResponse) {
   const lastmod = new Date().toISOString().slice(0, 10);
-  const EN_HOME = `${SITE_URL}/`;
+  const EN_HOME = `${SITE_URL}/en`;
   const ES_HOME = `${SITE_URL}/es`;
   const EN_SERVICES = `${SITE_URL}/services`;
   const ES_SERVICES = `${SITE_URL}/es/servicios`;
@@ -20,7 +20,7 @@ export default function handler(_req: NextApiRequest, res: NextApiResponse) {
       alternates: [
         { hreflang: "en", href: EN_HOME },
         { hreflang: "es-AR", href: ES_HOME },
-        { hreflang: "x-default", href: EN_HOME },
+        { hreflang: "x-default", href: ES_HOME },
       ],
     },
     {
@@ -28,7 +28,7 @@ export default function handler(_req: NextApiRequest, res: NextApiResponse) {
       alternates: [
         { hreflang: "en", href: EN_HOME },
         { hreflang: "es-AR", href: ES_HOME },
-        { hreflang: "x-default", href: EN_HOME },
+        { hreflang: "x-default", href: ES_HOME },
       ],
     },
     {

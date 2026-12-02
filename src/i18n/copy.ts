@@ -8,6 +8,7 @@ export type Copy = {
   socialLabel: string;
   statusLabel: string;
   servicesLabel: string;
+  servicesAll: string;
   languageLabel: string;
   themeLabel: string;
   themeSystem: string;
@@ -49,15 +50,24 @@ export type Copy = {
   contactMessageLabel: string;
   contactMessagePlaceholder: string;
   contactSubmit: string;
+  contactSending: string;
+  contactSent: string;
+  contactErrorSend: string;
   contactErrorEmail: string;
   contactErrorContact: string;
   contactErrorMessage: string;
+  contactStatusSending: string;
+  contactStatusSent: string;
+  contactStatusError: string;
 
   expertiseLabel: string;
+  expertiseLabelShort: string;
   tools: string;
   educationLabel: string;
+  educationLabelShort: string;
   records: string;
   experienceLabel: string;
+  experienceLabelShort: string;
   roles: string;
 };
 
@@ -68,6 +78,7 @@ export const COPY: Record<"en" | "es", Copy> = {
     socialLabel: "[ SOCIAL ]",
     statusLabel: "[ STATUS ]",
     servicesLabel: "[ SERVICES ]",
+    servicesAll: "All services",
     languageLabel: "[ LANGUAGE ]",
     themeLabel: "[ THEME ]",
     themeSystem: "System",
@@ -132,15 +143,24 @@ export const COPY: Record<"en" | "es", Copy> = {
     contactMessageLabel: "Message",
     contactMessagePlaceholder: "Enter Your Message...",
     contactSubmit: "Contact Me",
+    contactSending: "Sending",
+    contactSent: "Thank You",
+    contactErrorSend: "Could not send your message. Try again, or email me directly.",
     contactErrorEmail: "Enter a valid email",
     contactErrorContact: "Enter a valid number",
     contactErrorMessage: "Tell me a little about it",
+    contactStatusSending: "Sending your message…",
+    contactStatusSent: "Message sent. Thank you!",
+    contactStatusError: "The message could not be sent. Please try again.",
 
     expertiseLabel: "[ EXPERTISE ]",
+    expertiseLabelShort: "EXPERTISE",
     tools: "tools",
     educationLabel: "[ EDUCATION ]",
+    educationLabelShort: "EDUCATION",
     records: "records",
     experienceLabel: "[ EXPERIENCE ]",
+    experienceLabelShort: "EXPERIENCE",
     roles: "roles",
   },
 
@@ -150,6 +170,7 @@ export const COPY: Record<"en" | "es", Copy> = {
     socialLabel: "[ REDES ]",
     statusLabel: "[ ESTADO ]",
     servicesLabel: "[ SERVICIOS ]",
+    servicesAll: "Todos los servicios",
     languageLabel: "[ IDIOMA ]",
     themeLabel: "[ TEMA ]",
     themeSystem: "Sistema",
@@ -214,15 +235,24 @@ export const COPY: Record<"en" | "es", Copy> = {
     contactMessageLabel: "Mensaje",
     contactMessagePlaceholder: "Tu mensaje...",
     contactSubmit: "Escribime",
+    contactSending: "Enviando",
+    contactSent: "¡Gracias!",
+    contactErrorSend: "No se pudo enviar tu mensaje. Probá de nuevo o escribime directo.",
     contactErrorEmail: "Ingresá un email válido",
     contactErrorContact: "Ingresá un número válido",
     contactErrorMessage: "Contame un poco más",
+    contactStatusSending: "Enviando tu mensaje…",
+    contactStatusSent: "Mensaje enviado. ¡Gracias!",
+    contactStatusError: "No se pudo enviar el mensaje. Probá de nuevo.",
 
     expertiseLabel: "[ ESPECIALIDADES ]",
+    expertiseLabelShort: "ESPECIALIDADES",
     tools: "herramientas",
     educationLabel: "[ FORMACIÓN ]",
+    educationLabelShort: "FORMACIÓN",
     records: "registros",
     experienceLabel: "[ EXPERIENCIA ]",
+    experienceLabelShort: "EXPERIENCIA",
     roles: "puestos",
   },
 };
