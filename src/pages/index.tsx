@@ -432,7 +432,7 @@ export default function Portfolio({
               velocityDissipation={0.9}
               curl={0.4}
               radius={0.15}
-              force={0}
+              interactive={false}
             >
               <div className="relative z-30 w-full h-full flex flex-col lg:flex-row justify-start lg:justify-between items-center lg:items-end gap-12 lg:gap-16 px-6 md:px-[6vw] pt-20 md:pt-24 pb-12 lg:pb-[15vh]">
                 <div className="w-full lg:max-w-[55%] space-y-1">

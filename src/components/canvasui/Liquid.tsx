@@ -31,6 +31,8 @@ export interface LiquidOptions {
   color?: [number, number, number];
   /** Color the trail from the flow direction instead of a fixed color. */
   rainbow?: boolean;
+  /** Whether the pointer stirs the fluid. Off keeps the canvas still. */
+  interactive?: boolean;
 
 }
 
@@ -69,6 +71,7 @@ const DEFAULTS: Required<LiquidOptions> = {
   blend: 5,
   color: [0.145, 0.239, 0.867],
   rainbow: false,
+  interactive: true,
 };
 
 const DT = 1 / 60;
@@ -840,15 +843,19 @@ export function createLiquid(
   }
 
   const listenTarget = output.parentElement ?? output;
-  listenTarget.addEventListener("pointermove", onPointerMove as EventListener);
-  listenTarget.addEventListener(
-    "pointerleave",
-    onPointerLeave as EventListener,
-  );
-  listenTarget.addEventListener(
-    "pointercancel",
-    onPointerLeave as EventListener,
-  );
+  // The pointer only stirs the fluid when the effect is interactive: a splat
+  // injects dye, so a zero force still leaves a blob under the cursor.
+  if (config.interactive) {
+    listenTarget.addEventListener("pointermove", onPointerMove as EventListener);
+    listenTarget.addEventListener(
+      "pointerleave",
+      onPointerLeave as EventListener,
+    );
+    listenTarget.addEventListener(
+      "pointercancel",
+      onPointerLeave as EventListener,
+    );
+  }
 
   const observer = new ResizeObserver(() => {
     syncCanvasSize();
