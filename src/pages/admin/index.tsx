@@ -9,6 +9,7 @@ import {
   education,
   project,
   writingEntry,
+  contactMessage,
 } from "@/db/schema";
 import { count, eq, isNotNull } from "drizzle-orm";
 
@@ -28,6 +29,7 @@ export async function getServerSideProps() {
     .select({ c: count() })
     .from(project);
   const [writingCount] = await db.select({ c: count() }).from(writingEntry);
+  const [messageCount] = await db.select({ c: count() }).from(contactMessage);
 
   const counts: Count[] = [
     { label: "Profile", value: profileCount.c, href: "/admin/profile" },
@@ -37,6 +39,7 @@ export async function getServerSideProps() {
     { label: "Published projects", value: pubProjCount.c, href: "/admin/projects" },
     { label: "Draft projects", value: draftProjCount.c - pubProjCount.c, href: "/admin/projects" },
     { label: "Writing entries", value: writingCount.c, href: "/admin/writing" },
+    { label: "Messages", value: messageCount.c, href: "/admin/messages" },
   ];
 
   const recentProjects = await db
@@ -68,7 +71,7 @@ export default function AdminDashboard({
       <AdminLayout title="Dashboard">
         <section className="mb-8">
           <h2 className="text-sm uppercase tracking-wide text-muted-foreground mb-3">Content at a glance</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3">
             {counts.map((c) => (
               <Link
                 key={c.label}

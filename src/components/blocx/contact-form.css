@@ -293,6 +293,23 @@
   font-size: max(11px, calc(15 * var(--u)));
   line-height: normal;
 }
+/* the honeypot: invisible to people, tempting for bots */
+.cf__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+/* a form-level failure: the request never reached the server */
+.cf__form-error {
+  margin: calc(14 * var(--u)) 0 0;
+  color: var(--cf-error);
+  font-size: max(12px, calc(16 * var(--u)));
+  line-height: 1.4;
+  text-align: center;
+}
 /* autofill keeps the black tile */
 .cf__input:-webkit-autofill {
   -webkit-text-fill-color: hsl(var(--foreground));

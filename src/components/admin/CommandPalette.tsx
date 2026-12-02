@@ -13,6 +13,7 @@ import {
   FolderKanban,
   PenLine,
   Link2,
+  Mail,
   Sparkles,
   Eye,
   Plus,
@@ -60,6 +61,7 @@ export function CommandPalette() {
     { id: "nav-projects", label: "Projects", group: "Navigate", icon: FolderKanban, perform: nav("/admin/projects") },
     { id: "nav-writing", label: "Writing", group: "Navigate", icon: PenLine, perform: nav("/admin/writing") },
     { id: "nav-social", label: "Social Links", group: "Navigate", icon: Link2, perform: nav("/admin/social") },
+    { id: "nav-messages", label: "Messages", group: "Navigate", icon: Mail, perform: nav("/admin/messages") },
     { id: "nav-appearance", label: "Appearance", group: "Navigate", icon: Sparkles, perform: nav("/admin/appearance") },
 
     { id: "create-experience", label: "New experience", group: "Create", icon: Plus, perform: create("/admin/experience") },

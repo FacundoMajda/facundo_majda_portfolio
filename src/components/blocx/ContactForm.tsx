@@ -27,7 +27,7 @@ import { animate, AnimatePresence, motion, MotionConfig, type Variants } from "m
  * the Pages Router only allows global CSS from the custom App.
  */
 
-import { useCopy } from "@/i18n/useCopy";
+import { useCopy, useIsSpanish } from "@/i18n/useCopy";
 import type { Copy } from "@/i18n/copy";
 
 const HAND = "/blocx/contact-form/hand.webp";
@@ -73,24 +73,50 @@ const rise: Variants = {
   }),
 };
 
-type Status = "idle" | "sending" | "sent";
+type Status = "idle" | "sending" | "sent" | "error";
+
+// The form's transport: POST the message to the site's own endpoint, which
+// validates it and stores it in the database.
+async function postMessage(
+  values: ContactValues,
+  locale: "en" | "es",
+  website: string,
+): Promise<void> {
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: values.email,
+      contact: values.contact,
+      message: values.message,
+      locale,
+      website,
+    }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new Error(data?.error ?? `Request failed with ${res.status}`);
+  }
+}
 
 export default function ContactForm({
   onSubmit,
 }: {
-  /** Send the message wherever it needs to go. Left out, the demo waits a moment and says thanks. */
+  /** Where the message goes. Left out, it is sent to /api/contact. */
   onSubmit?: (values: ContactValues) => Promise<void> | void;
 }) {
   const [values, setValues] = useState<ContactValues>({ email: "", contact: "", message: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof ContactValues, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [honeypot, setHoneypot] = useState("");
   const c = useCopy();
+  const isEs = useIsSpanish();
   const TITLE = c.contactTitle;
   const FIELDS = buildFields(c);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status !== "idle") return;
+    if (status === "sending") return;
     const found = validate(values, c);
     setErrors(found);
     const wrong = FIELDS.filter((f) => found[f.name]);
@@ -105,12 +131,16 @@ export default function ContactForm({
     }
     setStatus("sending");
     try {
-      await (onSubmit ? onSubmit(values) : new Promise((r) => setTimeout(r, 1300)));
+      await (onSubmit
+        ? onSubmit(values)
+        : postMessage(values, isEs ? "es" : "en", honeypot));
       setStatus("sent");
       setValues({ email: "", contact: "", message: "" });
+      setHoneypot("");
       setTimeout(() => setStatus("idle"), 3200);
     } catch {
-      setStatus("idle");
+      // The message stays in the fields so it can be sent again.
+      setStatus("error");
     }
   }
 
@@ -189,6 +219,17 @@ export default function ContactForm({
               </motion.figure>
 
               <form className="cf__form" onSubmit={handleSubmit} noValidate aria-describedby="cf-status">
+                {/* honeypot: hidden from people, tempting for bots */}
+                <input
+                  className="cf__honeypot"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
                 {FIELDS.map((f, i) => (
                   <motion.div
                     key={f.name}
@@ -264,7 +305,7 @@ export default function ContactForm({
                       exit={{ opacity: 0, y: "-70%", filter: "blur(6px)" }}
                       transition={{ duration: 0.45, ease: EASE_OUT }}
                     >
-                      {status === "idle" && (
+                      {(status === "idle" || status === "error") && (
                         <span className="cf__roll">
                           <span className="cf__roll-line">{c.contactSubmit}</span>
                           <span className="cf__roll-line" aria-hidden>
@@ -277,7 +318,7 @@ export default function ContactForm({
                       )}
                       {status === "sending" && (
                         <span className="cf__sending">
-                          Sending
+                          {c.contactSending}
                           <span className="cf__dots" aria-hidden>
                             {[0, 1, 2].map((d) => (
                               <motion.span
@@ -304,14 +345,33 @@ export default function ContactForm({
                               transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.15 }}
                             />
                           </svg>
-                          Thank You
+                          {c.contactSent}
                         </span>
                       )}
                     </motion.span>
                   </AnimatePresence>
                 </motion.button>
+                <AnimatePresence>
+                  {status === "error" && (
+                    <motion.p
+                      className="cf__form-error"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      transition={{ duration: 0.3, ease: EASE_OUT }}
+                    >
+                      {c.contactErrorSend}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
                 <p id="cf-status" className="cf__sr" role="status" aria-live="polite">
-                  {status === "sending" ? "Sending your message…" : status === "sent" ? "Message sent. Thank you!" : ""}
+                  {status === "sending"
+                    ? c.contactStatusSending
+                    : status === "sent"
+                      ? c.contactStatusSent
+                      : status === "error"
+                        ? c.contactStatusError
+                        : ""}
                 </p>
               </form>
             </div>

@@ -223,6 +223,29 @@ export const appearance = pgTable("appearance", {
 });
 
 // =====================================================================
+// Contact messages
+// =====================================================================
+
+// What the contact form stores. It lives in the same Postgres the rest of the
+// site uses (the Vercel-managed Neon instance), so the messages are durable
+// and the operator reads them from the admin inbox.
+export const contactMessage = pgTable(
+  "contact_message",
+  {
+    id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+    email: text("email").notNull(),
+    // Optional: phone, LinkedIn handle, whatever the visitor prefers.
+    contact: text("contact"),
+    message: text("message").notNull(),
+    locale: varchar("locale", { length: 8 }).notNull().default("es"),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    readAt: timestamp("read_at"),
+  },
+  (t) => ({ createdIdx: index("contact_message_created_idx").on(t.createdAt) }),
+);
+
+// =====================================================================
 // Relations (for Drizzle relational queries)
 // =====================================================================
 
@@ -247,3 +270,5 @@ export type Education = typeof education.$inferSelect;
 export type Project = typeof project.$inferSelect;
 export type WritingEntry = typeof writingEntry.$inferSelect;
 export type Appearance = typeof appearance.$inferSelect;
+export type ContactMessage = typeof contactMessage.$inferSelect;
+export type NewContactMessage = typeof contactMessage.$inferInsert;

@@ -12,6 +12,7 @@ import {
   FolderKanban,
   PenLine,
   Link2,
+  Mail,
   LogOut,
   Eye,
   Sparkles,
@@ -32,6 +33,7 @@ const NAV: NavItem[] = [
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
   { href: "/admin/writing", label: "Writing", icon: PenLine },
   { href: "/admin/social", label: "Social Links", icon: Link2 },
+  { href: "/admin/messages", label: "Messages", icon: Mail },
   { href: "/admin/appearance", label: "Appearance", icon: Sparkles },
 ];
 
