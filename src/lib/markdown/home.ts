@@ -29,9 +29,8 @@ export async function renderHomeMirror(
   const blocks: string[] = [];
 
   blocks.push("# AI/ML & Automation");
-  blocks.push(c.heroLabel);
   blocks.push(`## ${c.heroHi} Facundo Majda`);
-  blocks.push(`${c.heroRoles.join(" / ")} — ${c.heroSub}.`);
+  blocks.push(c.heroRoles.join(" / "));
   blocks.push(p?.heroTagline ?? FALLBACK_HERO_TAGLINE);
   blocks.push(p?.statusLine ?? FALLBACK_STATUS_LINE);
 

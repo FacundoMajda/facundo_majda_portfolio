@@ -476,24 +476,13 @@ export default function Portfolio({
                     </h1>
                   </Reveal>
                   <Reveal delay={25}>
-                    <p className="t-label mt-2 text-muted-foreground md:text-[0.975rem]">
-                      {c.heroLabel}
-                    </p>
-                  </Reveal>
-                  <Reveal delay={50}>
-                    <h2 className="mt-4">
+                    <h2 className="mt-2">
                       <span className="t-title block text-xl text-muted-foreground md:text-[1.95rem]">
                         {c.heroHi}{" "}
                         <span className="text-foreground">Facundo Majda</span>
                       </span>
                       <span className="t-title block mt-1 text-xl text-foreground md:text-[1.6rem]">
                         <RotatingText roles={c.heroRoles} />
-                      </span>
-                      <span className="t-body mt-2 block max-w-[58ch] text-muted-foreground md:text-[1.3rem]">
-                        <span className="text-primary">
-                          {c.heroSub}
-                        </span>
-                        .
                       </span>
                     </h2>
                   </Reveal>

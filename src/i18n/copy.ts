@@ -17,11 +17,9 @@ export type Copy = {
   menuItems: Record<string, string>;
   stackCategories: Record<string, string>;
 
-  heroLabel: string;
   heroHi: string;
   heroFallback: string;
   heroRoles: string[];
-  heroSub: string;
   overLabel: string;
   yearsEngineering: string;
   years: string;
@@ -104,7 +102,6 @@ export const COPY: Record<"en" | "es", Copy> = {
       "DevOps & Tools": "DevOps & Tools",
     },
 
-    heroLabel: "[ AI/ML & AUTOMATION ENGINEER ]",
     heroHi: "Hi, I'm",
     heroFallback: "I design and ship production AI systems",
     heroRoles: [
@@ -112,7 +109,6 @@ export const COPY: Record<"en" | "es", Copy> = {
       "AI & ML Engineer",
       "Automation Engineer",
     ],
-    heroSub: "RAG pipelines, LLM agents, and the backend that holds them up",
     overLabel: "OVER",
     yearsEngineering: "Years Engineering",
     years: "years",
@@ -200,7 +196,6 @@ export const COPY: Record<"en" | "es", Copy> = {
       "DevOps & Tools": "DevOps y herramientas",
     },
 
-    heroLabel: "[ INGENIERO EN AI/ML Y AUTOMATIZACIÓN ]",
     heroHi: "Hola, soy",
     heroFallback: "Diseño y llevo a producción sistemas de IA",
     heroRoles: [
@@ -208,7 +203,6 @@ export const COPY: Record<"en" | "es", Copy> = {
       "AI & ML Engineer",
       "Automation Engineer",
     ],
-    heroSub: "pipelines RAG, agentes con LLM y el backend que los sostiene",
     overLabel: "MÁS DE",
     yearsEngineering: "Años de ingeniería",
     years: "años",
