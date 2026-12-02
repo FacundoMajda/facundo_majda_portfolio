@@ -137,7 +137,7 @@ const EXPERIENCE = [
   {
     company: "Push Software",
     link: "https://www.pushsoftware.com.ar/",
-    role: "Full Stack Engineer",
+    role: "SWE Jr — Full Stack Engineer",
     startDate: isoDate("2024-03-01"),
     endDate: isoDate("2024-08-01"),
     description:
@@ -159,7 +159,7 @@ const EXPERIENCE = [
   {
     company: "Lumenlab",
     link: "https://www.lumenlab.ai/",
-    role: "Automation Specialist",
+    role: "SWE — Automation Specialist",
     startDate: isoDate("2026-04-01"),
     endDate: null,
     description:

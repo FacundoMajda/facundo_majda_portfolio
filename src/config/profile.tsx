@@ -65,7 +65,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     company: "Push Software",
     link: "https://www.pushsoftware.com.ar/",
-    role: "Full Stack Engineer",
+    role: "SWE Jr — Full Stack Engineer",
     date: "Mar 2024 — Aug 2024",
     desc: "Built and maintained production web applications end-to-end with TypeScript and Node.js, applying clean architecture to keep the codebase maintainable as it grew. Designed RESTful APIs with Express and NestJS, and modeled databases across MongoDB, PostgreSQL, and MySQL.",
   },
@@ -78,7 +78,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     company: "Lumenlab",
     link: "https://www.lumenlab.ai/",
-    role: "Automation Specialist",
+    role: "SWE — Automation Specialist",
     date: "Apr 2026 — Present",
     desc: "Building end-to-end AI automations for international clients — from rapid proof-of-concept to optimized production — with hands-on work in agentic workflows, fine-tuning, RAG, API/LLM orchestration, and inference tuning.",
   },
